@@ -1,0 +1,5 @@
+column,missing_values,unique_values,data_type
+timestamp_seconds,0,10000,float64
+sensor_id,0,1,str
+vibration_amplitude,0,10000,float64
+sampling_rate_hz,0,1,int64
