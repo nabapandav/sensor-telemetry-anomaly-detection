@@ -1,0 +1,4 @@
+sensor_id,total_samples,continuous_segment_samples,missing_values_interpolated,sampling_rate_hz,nyquist_frequency_hz,dominant_frequency_hz,peak_amplitude,analysis_status
+SENSOR_001,10000,10000,7,100.0,50.0,5.0,1.2042315915634965,Completed
+SENSOR_002,9989,6989,9,100.0,50.0,4.993561310630992,1.0508770275733221,Completed
+SENSOR_003,10000,10000,9,100.0,50.0,5.0,1.2035823788513766,Completed
