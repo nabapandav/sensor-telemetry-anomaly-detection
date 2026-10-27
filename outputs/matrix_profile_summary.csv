@@ -1,0 +1,4 @@
+sensor_id,samples_analyzed,window_samples,window_duration_seconds,missing_values_interpolated,motif_candidate_start_index,motif_nearest_neighbor_start_index,motif_profile_distance,discord_candidate_start_index,discord_profile_distance,analysis_status
+SENSOR_001,10000,100,1.0,7,2000,5200,0.7671786268549841,1903,1.9128189638574395,Completed
+SENSOR_002,6989,100,1.0,9,2194,5094,0.8567837515069459,2092,1.868799507754991,Completed
+SENSOR_003,10000,100,1.0,9,2001,5201,0.7748609561972056,8199,1.8624383409194347,Completed
