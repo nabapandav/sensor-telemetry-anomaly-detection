@@ -1,0 +1,12 @@
+WEEK 3 FREQUENCY FEATURE EXTRACTION REPORT
+==================================================
+Window size: 512
+Step size: 256
+Sampling rate: 100 Hz
+
+SENSOR_001: 38 valid windows
+SENSOR_002: 36 valid windows
+SENSOR_003: 38 valid windows
+
+Total valid windows: 112
+Unique sensors: 3

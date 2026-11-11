@@ -1,0 +1,22 @@
+FREQUENCY FEATURE ISOLATION FOREST REPORT
+==================================================
+Total windows: 112
+Features used: 7
+Normal windows: 88
+Anomaly windows: 24
+
+Features used:
+peak_amplitude
+spectral_centroid_hz
+spectral_bandwidth_hz
+spectral_energy
+spectral_entropy
+rms_amplitude
+crest_factor
+
+Anomaly summary by sensor:
+anomaly_status  Anomaly  Normal
+sensor_id                      
+SENSOR_001            7      31
+SENSOR_002            8      28
+SENSOR_003            9      29
