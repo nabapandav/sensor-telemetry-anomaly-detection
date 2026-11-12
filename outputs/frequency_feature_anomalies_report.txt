@@ -1,22 +1,59 @@
-FREQUENCY FEATURE ISOLATION FOREST REPORT
-==================================================
-Total windows: 112
-Features used: 7
-Normal windows: 88
-Anomaly windows: 24
+# Week 3-Frequency-Domain Feature Anomaly Detection
 
-Features used:
-peak_amplitude
-spectral_centroid_hz
-spectral_bandwidth_hz
-spectral_energy
-spectral_entropy
-rms_amplitude
-crest_factor
+1. Objective
+Extract frequency-domain features from high-frequency sensor telemetry and apply Isolation Forest to identify unusual signal windows.
 
-Anomaly summary by sensor:
-anomaly_status  Anomaly  Normal
-sensor_id                      
-SENSOR_001            7      31
-SENSOR_002            8      28
-SENSOR_003            9      29
+2. Feature Extraction
+- Sampling rate: 100 Hz
+- Window size: 512 samples
+- Step size: 256 samples
+- Total valid windows: 112
+- SENSOR_001: 38 windows
+- SENSOR_002: 36 windows
+- SENSOR_003: 38 windows
+- Duplicate sensor/window IDs: 0
+
+#3. Extracted Features
+1. Peak amplitude
+2. Spectral centroid
+3. Spectral bandwidth
+4. Spectral energy
+5. Spectral entropy
+6. RMS amplitude
+7. Crest factor
+
+4. Isolation Forest Results
+- Algorithm: Isolation Forest
+- Estimators: 200
+- Random state: 42
+- Contamination: Auto
+- Total windows: 112
+- Normal windows: 88
+- Unusual windows: 24
+- Unusual-window percentage: 21.43%
+
+5. Sensor-Wise Results
+| Sensor | Normal | Anomaly |
+|---|---:|---:|
+| SENSOR_001 | 31 | 7 |
+| SENSOR_002 | 28 | 8 |
+| SENSOR_003 | 29 | 9 |
+
+6. Validation Findings
+- No duplicate sensor/window IDs were detected.
+- The strongest unusual windows were identified using anomaly scores.
+- Some unusual windows occurred around 48–56 seconds across multiple sensors.
+- Unusual windows showed higher median RMS amplitude, spectral bandwidth, and spectral entropy than normal windows.
+- Peak amplitude medians were similar between the two groups.
+
+7. Output Files
+- frequency_features.csv
+- frequency_features_report.txt
+- frequency_feature_anomalies.csv
+- frequency_feature_anomalies.png
+- frequency_feature_anomalies_report.txt
+
+8. Conclusion
+Frequency-domain feature extraction and Isolation Forest anomaly detection were successfully implemented and validated on 112 sensor windows. The model identified 24 unusual windows for further investigation.
+
+These detections are model-generated observations and are not confirmed physical machine faults. Further validation with labeled operating data is required.
