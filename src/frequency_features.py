@@ -150,9 +150,9 @@ def main():
         signal_segments = np.split(signal, split_points)
 
         sensor_windows = 0
+        window_id = 0
 
         for t, x in zip(time_segments, signal_segments):
-
             if len(x) < WINDOW_SIZE:
                 continue
 
@@ -173,8 +173,7 @@ def main():
             ):
                 continue
 
-            window_id = 0
-
+            
             for start in range(
                 0, len(x) - WINDOW_SIZE + 1, STEP_SIZE
             ):
