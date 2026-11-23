@@ -291,3 +291,90 @@
 #
 
 # Week 1 ingestion and preprocessing work, along with Week 2 signal and statistical analytics, has been implemented. Further validation and integration are ongoing.
+
+# Reconstruction-based Autoencoder anomaly detection
+
+# Isolation Forest anomaly detection
+
+# Model comparison methodology
+
+# 75% model agreement
+
+# Sensor-wise findings
+
+# Output files and limitations
+
+
+---
+
+## Week 3: Advanced Anomaly Detection and Model Comparison
+
+### 1. Reconstruction-Based Autoencoder
+
+Implemented a lightweight neural-network reconstruction model using Scikit-learn's MLPRegressor.
+
+**Features used:**
+- Peak amplitude
+- Spectral centroid
+- Spectral bandwidth
+- Spectral energy
+- Spectral entropy
+- RMS amplitude
+- Crest factor
+
+**Results:**
+- Total windows: 112
+- Normal windows: 106
+- Anomaly windows: 6
+- Detection threshold: 0.493822 (95th percentile)
+
+Output files:
+- `outputs/autoencoder_results.csv`
+- `outputs/autoencoder_anomalies.png`
+- `outputs/autoencoder_report.txt`
+
+### 2. Isolation Forest Anomaly Detection
+
+Applied Isolation Forest to identify unusual frequency-domain sensor patterns.
+
+**Results:**
+- Total windows: 112
+- Anomaly windows: 24
+- Normal windows: 88
+
+### 3. Model Comparison
+
+Compared Isolation Forest and Autoencoder predictions using sensor IDs and window IDs.
+
+| Metric | Result |
+|---|---:|
+| Total windows compared | 112 |
+| Isolation Forest anomalies | 24 |
+| Autoencoder anomalies | 6 |
+| Both models detected | 1 |
+| Model agreement | 75.00% |
+| Unique review candidates | 29 |
+
+### 4. Sensor-wise Comparison
+
+| Sensor | Total Windows | IF Anomalies | AE Anomalies | Review Candidates |
+|---|---:|---:|---:|---:|
+| SENSOR_001 | 38 | 7 | 3 | 10 |
+| SENSOR_002 | 36 | 8 | 2 | 10 |
+| SENSOR_003 | 38 | 9 | 1 | 9 |
+
+**Common anomaly identified:**
+- Sensor: SENSOR_003
+- Window ID: 13
+
+### 5. Model Comparison Outputs
+
+- `outputs/model_comparison.csv`
+- `outputs/model_comparison_report.txt`
+
+### 6. Limitations
+
+- Results are exploratory and have not been validated against confirmed fault labels.
+- Model agreement does not establish detection accuracy.
+- The Autoencoder uses a reconstruction-error threshold based on the 95th percentile of the evaluated dataset.
+- Flagged windows require further investigation before being interpreted as physical equipment faults.

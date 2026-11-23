@@ -1,0 +1,25 @@
+AUTOENCODER ANOMALY DETECTION REPORT
+=============================================
+Total windows: 112
+Features used: 7
+Anomaly threshold: 0.493822
+Normal windows: 106
+Anomaly windows: 6
+
+Features used:
+peak_amplitude
+spectral_centroid_hz
+spectral_bandwidth_hz
+spectral_energy
+spectral_entropy
+rms_amplitude
+crest_factor
+
+Sensor-wise results:
+anomaly_status  Anomaly  Normal
+sensor_id                      
+SENSOR_001            3      35
+SENSOR_002            2      34
+SENSOR_003            1      37
+
+Note: This is an exploratory reconstruction-based anomaly detector. Detections are not confirmed physical faults.

@@ -1,0 +1,27 @@
+ANOMALY MODEL COMPARISON REPORT
+=============================================
+
+Total windows compared: 112
+Isolation Forest anomalies: 24
+Autoencoder anomalies: 6
+Both models detected: 1
+Model agreement: 75.00%
+
+MODEL COMPARISON TABLE
+anomaly_status_AE  Anomaly  Normal
+anomaly_status_IF                 
+Anomaly                  1      23
+Normal                   5      83
+
+SENSOR-WISE SUMMARY
+            total_windows  IF_anomalies  AE_anomalies  agreement_count  review_windows
+sensor_id                                                                             
+SENSOR_001             38             7             3               28              10
+SENSOR_002             36             8             2               26              10
+SENSOR_003             38             9             1               30               9
+
+COMMON ANOMALIES
+ sensor_id  window_id
+SENSOR_003         13
+
+Note: Review windows are flagged by at least one model. They are candidates for investigation, not confirmed physical faults.
