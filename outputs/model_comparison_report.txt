@@ -1,11 +1,15 @@
-ANOMALY MODEL COMPARISON REPORT
-=============================================
+ADVANCED ANOMALY MODEL COMPARISON REPORT
+==================================================
 
 Total windows compared: 112
 Isolation Forest anomalies: 24
 Autoencoder anomalies: 6
 Both models detected: 1
-Model agreement: 75.00%
+Isolation Forest detection rate: 21.43%
+Autoencoder detection rate: 5.36%
+Overall agreement: 75.00%
+Cohen's Kappa: -0.0208
+Jaccard similarity: 0.0345
 
 MODEL COMPARISON TABLE
 anomaly_status_AE  Anomaly  Normal
@@ -14,14 +18,49 @@ Anomaly                  1      23
 Normal                   5      83
 
 SENSOR-WISE SUMMARY
-            total_windows  IF_anomalies  AE_anomalies  agreement_count  review_windows
-sensor_id                                                                             
-SENSOR_001             38             7             3               28              10
-SENSOR_002             36             8             2               26              10
-SENSOR_003             38             9             1               30               9
+            total_windows  IF_anomalies  AE_anomalies  agreement_count  review_windows  agreement_percent
+sensor_id                                                                                                
+SENSOR_001             38             7             3               28              10          73.684211
+SENSOR_002             36             8             2               26              10          72.222222
+SENSOR_003             38             9             1               30               9          78.947368
 
 COMMON ANOMALIES
  sensor_id  window_id
 SENSOR_003         13
 
-Note: Review windows are flagged by at least one model. They are candidates for investigation, not confirmed physical faults.
+ISOLATION FOREST ONLY
+ sensor_id  window_id
+SENSOR_001          7
+SENSOR_001          8
+SENSOR_001         19
+SENSOR_001         20
+SENSOR_001         30
+SENSOR_001         31
+SENSOR_001         32
+SENSOR_002          6
+SENSOR_002          7
+SENSOR_002          8
+SENSOR_002         17
+SENSOR_002         18
+SENSOR_002         28
+SENSOR_002         29
+SENSOR_002         30
+SENSOR_003          6
+SENSOR_003          7
+SENSOR_003         19
+SENSOR_003         20
+SENSOR_003         30
+SENSOR_003         31
+SENSOR_003         32
+SENSOR_003         36
+
+AUTOENCODER ONLY
+ sensor_id  window_id
+SENSOR_001          3
+SENSOR_001         14
+SENSOR_001         24
+SENSOR_002          2
+SENSOR_002          5
+
+IMPORTANT:
+Agreement metrics measure consistency between models, not actual anomaly detection accuracy. Ground-truth labels are required for supervised precision, recall, and F1 evaluation.
